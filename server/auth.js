@@ -1,3 +1,5 @@
+//P4 - DO NOT CHANGE
+
 import jwt from "jsonwebtoken";
 
 export function requireAuthorization(req, res, next) {
