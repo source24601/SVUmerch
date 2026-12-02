@@ -151,6 +151,13 @@ vite.config.ts.timestamp-*
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 
+
+
+#Our project
+.env
+*.db
+client/dist
+
 # Nx (https://nx.dev/)
 .nx/cache
 .nx/workspace-data
