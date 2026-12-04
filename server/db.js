@@ -1,7 +1,7 @@
 // OWNER: P1
 
-// TODO: Keep sequelize + User from library. Replace Book with Item (name, description, image_url).
-// TODO: Add Vote (value, comment). Associations: User hasMany Vote, Item hasMany Vote, Vote belongsTo both.
+// DONE: Keep sequelize + User from library. Replace Book with Item (name, description, image_url).
+// DONE: Add Vote (value, comment). Associations: User hasMany Vote, Item hasMany Vote, Vote belongsTo both.
 // P4 will later change ONLY the connection lines for the hosted database.
 
 import { Sequelize, DataTypes } from "sequelize";
@@ -61,6 +61,6 @@ export const User = sequelize.define("User", {
 });
 
 User.hasMany(Vote, { foreignKey: "userId" });
-Vote.belongsTo(Vote, { foreignKey: "userId" });
+Vote.belongsTo(User, { foreignKey: "userId" });
 Item.hasMany(Vote, { foreignKey: "itemId" });
 Vote.belongsTo(Item, { foreignKey: "itemId" });
