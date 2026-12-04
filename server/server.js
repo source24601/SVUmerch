@@ -24,7 +24,7 @@ const app = express();
 
 const hour_ms = 60 * 60 * 1000;
 const pass_length = 8;
-//Add port once Railway is running******
+const PORT = process.env.PORT || 3000;
 
 await sequelize.sync();
 if (await Book.count() === 0) {
