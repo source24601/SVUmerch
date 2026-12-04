@@ -27,7 +27,7 @@ const pass_length = 8;
 const PORT = process.env.PORT || 3000;
 
 await sequelize.sync();
-if (await Book.count() === 0) {
+if (await Item.count() === 0) {
     const itemsText = await readFile("items.json", "utf8"); //Can change itemsText name
     await Item.bulkCreate(JSON.parse(itemsText));
 }
@@ -123,7 +123,7 @@ app.post("/api/logout", (req, res) => {
 
 
 
-app.listen({PORT, (err) => {  //revisit this port once completed with railway
+app.listen(PORT, (err) => {  //revisit this port once completed with railway
     if (err) {
         console.log("Could not start:", err.message);
         return;

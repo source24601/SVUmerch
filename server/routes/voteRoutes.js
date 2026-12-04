@@ -8,7 +8,7 @@
 
 import express from "express";
 
-const variableName = express.variableName(); //I literally named it "variabeName" so you know you can name it whatever. -M
+const variableName = express.Router(); //I literally named it "variabeName" so you know you can name it whatever. -M
 
 export default variableName;
 
