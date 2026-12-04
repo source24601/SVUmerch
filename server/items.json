@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "name": "SVU Pennant Design",
+    "description": "Traditional banner with Southern Virginia University written and swirls around the edges.",
+    "image_url": "/images/SVU_Pennant.jpeg"
+  },
+  {
+    "name": "SVU Knights Design",
+    "description": "Large SVU with KNIGHTS written in the middle.",
+    "image_url": "/images/SVU_Knights.jpeg"
+  },
+  {
+    "name": "Repeating Knights Design",
+    "description": "KNIGHTS written out six time with one letter filled in per word spelling out KNIGHTS diagonally with Southern Virginia University written below. ",
+    "image_url": "/images/Repeating_knights.jpeg"
+  },
+  {
+    "name": "Sports Knights Design",
+    "description": "Squished Knights with five stars of different sizes on top and Southern Virginia University written in cursive below.",
+    "image_url": "/images/Sports_knights.jpeg"
+  },
+  {
+    "name": "Patchwork SVU Stars Design",
+    "description": "SVU pennant with stars in a patchwork design. Also includes the tower, KNIGHTS, and the date founded with star accents.",
+    "image_url": "/images/Patchwork_with_stars.jpeg"
+  },
+  {
+    "name": "Figurehead pennant",
+    "description": "SVU figurehead with a SVU pennant in the middle and stars and a bow around it.",
+    "image_url": "/images/Figurehead_pennant.jpeg"
+  }
+]
