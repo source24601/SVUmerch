@@ -1,8 +1,7 @@
 // OWNER P3
 import requireAuthorization from '../auth.js';
 import express from "express";
-import {Item, Vote} from "../db.js";
-
+import {Item, Vote} from "../db.js"
 
 const voteRoutes = express.Router();
 
