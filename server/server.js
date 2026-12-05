@@ -20,6 +20,8 @@ import {sequelize, User, Item} from "./db.js";
 import itemRoutes from "./routes/itemRoutes.js";
 import voteRoutes from "./routes/voteRoutes.js";
 
+import path from "node:path";
+
 const app = express();
 
 const hour_ms = 60 * 60 * 1000;
@@ -108,6 +110,7 @@ app.post("/api/login", async (req, res) => {
         httpOnly: true,
         sameSite: "lax",
         maxAge: hour_ms,
+        secure: process.env.NODE_ENV === "production",
     });
 
     res.json({ id: foundUser.id, username: foundUser.username });
@@ -116,10 +119,18 @@ app.post("/api/login", async (req, res) => {
 
 
 app.post("/api/logout", (req, res) => {
-    res.clearCookie("token", { httpOnly: true, sameSite: "lax" });
+    res.clearCookie("token", { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
     res.json({message: "Logged out"});
 });
 
+
+//Built React stuff
+const clientDistPath = path.join(import.meta.dirname, "..", "client", "dist");
+app.use(express.static(clientDistPath));
+
+app.get("/{splat}", (req, res) => {
+    res.sendFile(path.join(clientDistPath, "index.html"));
+})
 
 
 

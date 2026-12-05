@@ -6,11 +6,22 @@
 
 import { Sequelize, DataTypes } from "sequelize";
 
-export const sequelize = new Sequelize({
-    dialect: "sqlite",
-    storage: "svumerch.db",
-    logging: false,
-});
+
+//Railway connection stuff
+export let sequelize;
+if (process.env.DATABASE_URL !== undefined) {
+    sequelize = new Sequelize(process.env.DATABASE_URL, {
+        dialect: "postgres",
+        logging: false,
+    });
+}else {
+    sequelize = new Sequelize({
+        dialect: "sqlite",
+        storage: "svumerch.db",
+        logging: false,
+    });
+}
+
 
 export const Item = sequelize.define("Item", {
     name:{
