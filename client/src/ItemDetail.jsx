@@ -1,7 +1,7 @@
 // OWNER: P3
 import { useEffect, useState } from "react";
 
-function ItemDetail({ Item, user, onBack }) {
+function ItemDetail({ itemId, user, onBack }) {
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -14,7 +14,7 @@ function ItemDetail({ Item, user, onBack }) {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`/api/items/${Item.id}`)
+      const res = await fetch(`/api/items/${itemId}`)
 
       const data = await res.json();
       setItem(data);
@@ -28,7 +28,7 @@ function ItemDetail({ Item, user, onBack }) {
 
   useEffect(() => {
     loadItem();
-  }, [Item.id]);
+  }, [itemId]);
 
 
   async function handleSubmit(event) {
@@ -40,7 +40,7 @@ function ItemDetail({ Item, user, onBack }) {
     setError("");
 
     try {
-      const res = await fetch(`/api/items/${Item.id}/vote`, {
+      const res = await fetch(`/api/items/${itemId}/vote`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         credentials: "include",
@@ -69,8 +69,8 @@ function ItemDetail({ Item, user, onBack }) {
       <main>
         <button className={"btn"} onClick={onBack}>← Back</button>
         <ul className={"card"}>
-          <img src ={Item.image_url} alt={Item.name}/>
-          <p>{Item.description}</p>
+          <img src ={item.image_url} alt={item.name}/>
+          <p>{item.description}</p>
         </ul>
 
 

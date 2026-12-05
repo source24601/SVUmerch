@@ -1,14 +1,96 @@
-//OWNER P3
-
-//Just enough code to get things up and running. Feel free to change -Morgan
-
-
+import { useEffect, useState } from "react";
+import "./index.css"
 import LoginForm from "./LoginForm.jsx";
+import ItemDetail from "./ItemDetail.jsx";
+import ItemList from "./ItemList.jsx";
 
-//temporary, please replace :D -M
-export default function App() {
+const url = "/api"
+
+function App () {
+    const [user, setUser] = useState(null);
+    const [selectedItemId, setSelectedItemId] = useState(null);
+    const [showLogin, setShowLogin] = useState(false);
+
+    useEffect(() => {
+        async function loadUser() {
+            try {
+                const res = await fetch(`${url}/me`, {credentials: "include"});
+                if (res.ok) {
+                    setUser(await res.json());
+                }
+
+            } catch (e) {
+                console.error("could not check login status", e);
+            }
+
+        }
+
+        loadUser();
+    }, [])
+
     function handleLogin(userData) {
-        console.log("Logged in as the all-supreme " + userData.username);
+        setUser(userData);
+        setShowLogin(true);
     }
-    return <LoginForm onLogin={handleLogin} />;
+
+    async function handleLogout() {
+        await fetch(`${url}/logout`, {
+            method: "POST",
+            credentials: "include",
+        });
+        setUser(null);
+        setShowLogin(false);
+    }
+
+    function handleSelectItem(itemId) {
+        setSelectedItemId(itemId);
+    }
+
+    function handleBack() {
+        setSelectedItemId(null);
+        setShowLogin(false);
+    }
+
+
+    return (
+        <>
+            <nav className="navbar">
+                <button onClick={handleBack}>
+                    SVU Merch
+                </button>
+
+                {user ? (
+                    <>
+                        <span> Hello, {user.username}</span>
+                        <button onClick={handleLogout}>Log Out</button>
+                    </>
+                ) : (
+                    <button onClick={handleLogin}>Login</button>
+                )}
+            </nav>
+            <main className="page">
+                {showLogin && user === null ? (
+                    <LoginForm onLogin={handleLogin}/>
+                ) : selectedItemId !== null ? (
+                    <ItemDetail
+                        itemId={selectedItemId}
+                        user={user}
+                        onBack={handleBack}/>
+
+                ) : (
+                    <ItemList onSelectedItem={handleSelectItem}/>
+                )}
+            </main>
+
+
+        </>
+    );
+
 }
+
+
+export default App;
+
+
+
+
