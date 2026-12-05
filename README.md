@@ -1,5 +1,7 @@
 # SVUmerch
 SVU Merch Vote, Review and View
+Live URL:
+https://svumerch-production.up.railway.app/
 
 # Team roles
 - P1: Kat — database models, items + images, overall look (index.css)
