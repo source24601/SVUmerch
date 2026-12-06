@@ -3,19 +3,16 @@
 // TODO: GET /api/items: all items + score (sum of vote values), highest first
 // TODO: GET /api/items/:id: one item + its votes with each voter's username
 
-//I'm leaving myself notes so I dont confuse myself later with what i wrote and what im writing #bigcode -Alayna
-
 import express from 'express';
 import { Item, Vote, User } from "../db.js";
 
 const router = express.Router();
 
 function totalVotes(votes) { 
-    return votes.reduce((total, vote) => total + vote.value, 0); //keeps the running TOTAL throughout the array.
+    return votes.reduce((total, vote) => total + vote.value, 0);
 }
 
-function formatItem(item) { //building our object so it looks clean and includes the total score
-    return {
+function formatItem(item) {
         id: item.id,
         name: item.name,
         description: item.description,
@@ -24,26 +21,24 @@ function formatItem(item) { //building our object so it looks clean and includes
     };
 }
 
-router.get("/items", async (req, res) => { //all the items
+router.get("/items", async (req, res) => { 
     try {
         const items = await Item.findAll({ include: [Vote] });
-        const ranking = items.map(formatItem).sort((a, b) => b.score - a.score); //highest scores first
-        res.json(ranking);
+        const ranking = items.map(formatItem).sort((a, b) => b.score - a.score);
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: "Couldn't load items" });
     }
 });
 
-router.get("/items/:id", async (req, res) => { //locking in on one item
-    try {
+router.get("/items/:id", async (req, res) => {
         const item = await Item.findByPk(req.params.id, { include: [Vote] });
         if (!item) {
-            return res.status(404).json({ error: "Item not found" }); //no matches to the primary key
+            return res.status(404).json({ error: "Item not found" });
         }
 
-        const userIds = item.Votes.map(vote => vote.userId); //if they voted, grab their id
-        const users = await User.findAll({ //finding the user based on the id
+        const userIds = item.Votes.map(vote => vote.userId);
+        const users = await User.findAll({
             where: { id: userIds },
             attributes: ["id", "username"]
         });
@@ -52,13 +47,12 @@ router.get("/items/:id", async (req, res) => { //locking in on one item
         for (const user of users) {
             usernames[user.id] = user.username;
         }
-        const reviews = item.Votes.map(vote => ({ //turning that info above into its own object for each review
-            id: vote.id,
+        const reviews = item.Votes.map(vote => ({
             value: vote.value,
             comment: vote.comment,
             username: usernames[vote.userId]
-        })).sort((a, b) => b.id - a.id); // most recent reviews first ofc
-        res.json({ ...formatItem(item), reviews }); //adds the formatted item info along with the reviews
+        })).sort((a, b) => b.id - a.id);
+        res.json({ ...formatItem(item), reviews });
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: "Couldn't load item" });
