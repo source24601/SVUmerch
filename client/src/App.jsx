@@ -30,7 +30,7 @@ function App () {
 
     function handleLogin(userData) {
         setUser(userData);
-        setShowLogin(true);
+        setShowLogin(false);
     }
 
     async function handleLogout() {
@@ -39,7 +39,7 @@ function App () {
             credentials: "include",
         });
         setUser(null);
-        setShowLogin(false);
+        setShowLogin(true);
     }
 
     function handleSelectItem(itemId) {
@@ -65,7 +65,7 @@ function App () {
                         <button onClick={handleLogout}>Log Out</button>
                     </>
                 ) : (
-                    <button onClick={handleLogin}>Login</button>
+                    <button onClick={() => setShowLogin(true)}>Log in</button>
                 )}
             </nav>
             <main className="page">
@@ -78,7 +78,7 @@ function App () {
                         onBack={handleBack}/>
 
                 ) : (
-                    <ItemList onSelectedItem={handleSelectItem}/>
+                    <ItemList onSelectItem={handleSelectItem}/>
                 )}
             </main>
 
