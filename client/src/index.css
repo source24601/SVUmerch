@@ -2,47 +2,102 @@
    TODO: SVU colors as CSS variables + shared classes (.page, .navbar, .card, .btn).
    P2 and P3: use these class names in your components. Do not add styles here yourself. */
 
-.page{
+.body{
+    background-color: lightgray;
+    font-size: 25px;
+}
 
+.page{
+    background-color: ivory;
+    padding: 10px;
+    color: pink;
+    text-align: center;
+    max-width: fit-content;
 }
 
 .navbar{
-
+    background-color: lightcoral;
+    padding: 3%;
+    color: pink;
+    text-align: left;
+    margin: 10px;
+    border: 3px solid yellow;
 }
 
 .item-grid{
-
+    /*background-color: lavender; - this is just so I can see what is where */
+    color: pink;
+    padding: 10px;
+    display: inline;
+    object-fit: cover;
+    object-position: center;
+    /*border: 3px solid green;  - this is just so I can see what is where*/
 }
 
 .card{
+    background-color: hotpink;
+    padding: 10px;
+    border: 3px solid green;
+}
 
+.card h2{
+    color: greenyellow;
+    text-align: center;
+    font-size: 50px;
+}
+
+.card img{
+    background-color: lavenderblush;
+    color: pink;
+    width: 50%;
+    height: 50%;
+    object-fit: contain;
+    border: 3px solid black;
+    font-size: large;
+}
+
+.card img:hover{
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
 }
 
 .btn{
-
+    background-color: goldenrod;
+    color: pink;
+    font-size: large;
 }
 
 .btn-primary{
+    background-color: gold;
+    color: pink;
+}
+
+.btn-primary:hover{
 
 }
 
 .vote-up{
-
+    background-color: lightblue;
+    color: pink;
 }
 
 .vote-down{
-
+    background-color: lightgreen;
+    color: pink;
 }
 
 .review{
-
+    background-color: indianred;
+    color: pink;
 }
 
 .form{
-
+    background-color: gainsboro;
+    color: pink;
 }
 
 .error{
-
+background-color: lightyellow;
+    color: red;
 }
 
