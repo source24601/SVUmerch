@@ -87,7 +87,7 @@ export default function LoginForm({ onLogin }) {
 
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="login-form" onSubmit={handleSubmit}>
             <h2>{heading}</h2>
             <div>
                 <input

@@ -13,7 +13,7 @@ body{
     color: blueviolet;
     text-align: center;
     max-width: fit-content;
-    margin: 10px;
+    margin: 10px auto;
 }
 
 .navbar{
@@ -139,4 +139,30 @@ body{
     background-color: mediumvioletred;
     color: red;
 }
+
+
+
+
+/*testing centering the form -M */
+.login-form div{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 280px;
+    margin: 0 auto;
+}
+
+.login-form input,
+.login-form button{
+    padding: 10px;
+}
+
+.login-form button{
+    background-color: whitesmoke;
+    color: darkgreen;
+}
+.login-form button:hover{
+    background-color: lightgray;
+}
+
 
