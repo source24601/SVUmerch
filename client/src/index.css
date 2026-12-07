@@ -19,7 +19,7 @@ body{
 .navbar{
     background-color: darkseagreen;
     padding: 3%;
-    color: pink;
+    color: darkgreen;
     text-align: left;
     margin: 10px;
     /*border: 3px solid yellow;*/
@@ -112,9 +112,6 @@ body{
     color: powderblue;
 }
 
-.vote-up:hover{
-    background-color: lightgray;;
-}
 
 .vote-down{
     background-color: lightcoral;
