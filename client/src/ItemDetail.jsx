@@ -65,16 +65,6 @@ function ItemDetail({ itemId, user, onBack }) {
   if (error && !item) return <p className="error">{error}</p>;
   if (!item) return null;
 
-  // Swapping hold down for votes
-  const hold = document.querySelectorAll(".hold");
-
-  hold.forEach(item => {
-    item.addEventListener("click", async () => {
-      item.forEach((item) =>
-      item.classList.remove('active'))
-      item.classList.add("active");
-    })
-  })
 
   return (
       <main>
@@ -86,6 +76,23 @@ function ItemDetail({ itemId, user, onBack }) {
 
 
 
+        {user ? (
+            <form onSubmit={handleSubmit}>
+              <button type="button" className="vote-up" onClick={() => setValue(1)}>👍</button>
+              <button type="button" className="vote-down" onClick={() => setValue(-1)}>👎</button>
+
+              <textarea
+                  value={comment}
+                  onChange={(event) => setComment(event.target.value)}
+                  placeholder="Optional comment"
+              />
+
+              <button type="submit" className={"btn-primary"} disabled={value === null}>Submit</button>
+              {error && <p className="error">{error}</p>}
+            </form>
+        ) : (
+            <p>Log in to vote and leave a review</p>
+        )}
 
         <section>
           <h2>Reviews</h2>
@@ -102,23 +109,7 @@ function ItemDetail({ itemId, user, onBack }) {
 
         </section>
 
-        {user ? (
-            <form onSubmit={handleSubmit}>
-              <button type="button" className="vote-up hold" onClick={() => setValue(1)}>👍</button>
-              <button type="button" className="vote-down hold" onClick={() => setValue(-1)}>👎</button>
 
-              <textarea
-                  value={comment}
-                  onChange={(event) => setComment(event.target.value)}
-                  placeholder="Optional comment"
-              />
-
-              <button type="submit" className={"btn-primary"} disabled={value === null}>Submit</button>
-              {error && <p className="error">{error}</p>}
-            </form>
-        ) : (
-            <p>Log in to vote and leave a review</p>
-        )}
       </main>
   );
 }
