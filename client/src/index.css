@@ -154,7 +154,9 @@ body{
 
 .review{
     /*padding: 10px;*/
-    
+    border: 2px solid darkslategray;
+    border-radius: 8px;
+
 }
 
 
