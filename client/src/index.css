@@ -10,7 +10,7 @@ body{
 .page{
     background-color: mintcream;
     padding: 3%;
-    color: blueviolet;
+    color: deeppink;
     text-align: center;
     max-width: fit-content;
     margin: 10px auto;
@@ -35,7 +35,7 @@ body{
 
 .item-grid{
     /*background-color: lavender; - this is just so I can see what is where */
-    color: blueviolet;
+    color: deeppink;
     padding: 10px;
     display: inline;
     object-fit: cover;
@@ -111,6 +111,7 @@ body{
 .vote-up{
     background-color: lightgreen;
     color: powderblue;
+    padding: 5px;
 }
 
 
@@ -120,6 +121,10 @@ body{
 }
 
 .vote-up:hover{
+    background-color: lightgray;
+}
+
+.vote-down:hover{
     background-color: lightgray;
 }
 
