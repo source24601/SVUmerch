@@ -67,7 +67,7 @@ function ItemDetail({ itemId, user, onBack }) {
 
   return (
       <main>
-        <button className="backbtn" onClick={onBack}></button>
+        <button className="backbtn" onClick={onBack}>Back</button>
         <ul className="card">
           <img src ={item.image_url} alt={item.name}/>
           <p className="desc">{item.description}</p>
