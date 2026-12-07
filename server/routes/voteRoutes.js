@@ -5,7 +5,7 @@ import {Item, Vote} from "../db.js"
 
 const voteRoutes = express.Router();
 
-voteRoutes.post ("/api/items/:id/vote", requireAuthorization, async (req, res) => {
+voteRoutes.post ("/items/:id/vote", requireAuthorization, async (req, res) => {
     const {value, comment} = req.body
 
     if (value !== 1 && value !== -1) {

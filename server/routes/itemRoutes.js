@@ -13,6 +13,7 @@ function totalVotes(votes) {
 }
 
 function formatItem(item) {
+        return {
         id: item.id,
         name: item.name,
         description: item.description,
@@ -25,6 +26,7 @@ router.get("/items", async (req, res) => {
     try {
         const items = await Item.findAll({ include: [Vote] });
         const ranking = items.map(formatItem).sort((a, b) => b.score - a.score);
+        res.json(ranking);
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: "Couldn't load items" });
@@ -32,6 +34,7 @@ router.get("/items", async (req, res) => {
 });
 
 router.get("/items/:id", async (req, res) => {
+    try {
         const item = await Item.findByPk(req.params.id, { include: [Vote] });
         if (!item) {
             return res.status(404).json({ error: "Item not found" });
@@ -48,6 +51,7 @@ router.get("/items/:id", async (req, res) => {
             usernames[user.id] = user.username;
         }
         const reviews = item.Votes.map(vote => ({
+            id: vote.id,
             value: vote.value,
             comment: vote.comment,
             username: usernames[vote.userId]
