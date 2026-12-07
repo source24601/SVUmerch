@@ -161,8 +161,8 @@ body{
 
 .review-box{
     padding: 5px;
-    width: fit-content;
-    height: fit-content;
+    width: 400px;
+    height: 500px;
     border: 2px solid darkslategray;
     /*background-color: hotpink;*/
     border-radius: 8px;
