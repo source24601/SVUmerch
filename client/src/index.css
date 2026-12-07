@@ -19,8 +19,8 @@ body{
 .navbar{
     background-color: darkseagreen;
     padding: 3%;
-    color: pink;
-    text-align: left;
+    color: darkgreen;
+    text-align: center;
     margin: 10px;
     /*border: 3px solid yellow;*/
     display: flex;
@@ -80,7 +80,7 @@ body{
     background-color: whitesmoke;
     color: darkgreen;
     text-align: center;
-
+    font-size: 80%
 }
 
 .btn-primary:hover{
@@ -92,6 +92,7 @@ body{
     margin: 10px;
     background-color: whitesmoke;
     color: darkgreen;
+    font-size: 80%
 }
 
 .backbtn:hover{
@@ -112,9 +113,6 @@ body{
     color: powderblue;
 }
 
-.vote-up:hover{
-    background-color: lightgray;;
-}
 
 .vote-down{
     background-color: lightcoral;
