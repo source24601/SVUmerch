@@ -67,10 +67,10 @@ function ItemDetail({ itemId, user, onBack }) {
 
   return (
       <main>
-        <button className={"btn"} onClick={onBack}>← Back</button>
-        <ul className={"card"}>
+        <button className="backbtn" onClick={onBack}></button>
+        <ul className="card">
           <img src ={item.image_url} alt={item.name}/>
-          <p>{item.description}</p>
+          <p className="desc">{item.description}</p>
         </ul>
 
 
@@ -86,7 +86,7 @@ function ItemDetail({ itemId, user, onBack }) {
               </div>
           ))
           ):(
-              <p> No reviews yes</p>
+              <p> No reviews yet</p>
           )}
 
         </section>

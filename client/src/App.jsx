@@ -61,11 +61,11 @@ function App () {
 
                 {user ? (
                     <>
-                        <span> Hello, {user.username}</span>
-                        <button onClick={handleLogout}>Log Out</button>
+                        <span className="user name"> Hello, {user.username}</span>
+                        <button className="btn-primary" onClick={handleLogout}>Log Out</button>
                     </>
                 ) : (
-                    <button onClick={() => setShowLogin(true)}>Log in</button>
+                    <button className="btn-primary" onClick={() => setShowLogin(true)}>Log in</button>
                 )}
             </nav>
             <main className="page">
