@@ -162,7 +162,9 @@ body{
 }
 
 .review-box{
-    padding: 10px;
+    padding: 5px;
+    width: 400px;
+    height: 500px;
     border: 2px solid darkslategray;
     /*background-color: hotpink;*/
     border-radius: 8px;
