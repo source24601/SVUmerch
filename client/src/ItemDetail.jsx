@@ -108,10 +108,15 @@ function ItemDetail({ itemId, user, onBack }) {
               <button type="button" className="vote-down hold" onClick={() => setValue(-1)}>👎</button>
 
               <textarea
+                  className="review-box"
                   value={comment}
                   onChange={(event) => setComment(event.target.value)}
                   placeholder="Optional comment"
+                  maxLength={250}
+
               />
+
+              <p className="char-count">{comment.length} /250</p>
 
               <button type="submit" className={"btn-primary"} disabled={value === null}>Submit</button>
               {error && <p className="error">{error}</p>}
