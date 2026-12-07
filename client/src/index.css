@@ -159,7 +159,11 @@ body{
     margin: 5px;
 }
 
-
+.review-box{
+    padding: 10px;
+    border: 2px solid darkslategray;
+    background-color: hotpink;
+}
 
 
 /*testing centering the form -M */
