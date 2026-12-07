@@ -112,9 +112,17 @@ body{
     color: powderblue;
 }
 
+.vote-up:hover{
+    background-color: lightgray;;
+}
+
 .vote-down{
     background-color: lightcoral;
     color: pink;
+}
+
+.vote-up:hover{
+    background-color: lightgray;
 }
 
 .review{
