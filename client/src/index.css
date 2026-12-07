@@ -173,6 +173,10 @@ body{
 
 .login-form button{
     padding: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid darkseagreen;
+    border-radius: 4px;
 }
 
 .login-form button{
