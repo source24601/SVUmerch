@@ -168,6 +168,8 @@ body{
     border: 2px solid darkslategray;
     /*background-color: hotpink;*/
     border-radius: 8px;
+    vertical-align: bottom;
+    font: inherit;
 }
 
 
