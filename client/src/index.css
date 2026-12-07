@@ -27,6 +27,13 @@ body{
     align-items: center;
     justify-content: flex-start;
     gap: 12px;
+    position: relative;
+}
+
+.navbar .user{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .navbar .btn-primary{
@@ -142,7 +149,7 @@ body{
 
 .error{
     background-color: mediumvioletred;
-    color: red;
+    color: grey;
 }
 
 .hold{
