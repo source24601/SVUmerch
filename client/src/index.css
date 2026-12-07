@@ -120,6 +120,7 @@ body{
     background-color: lightgreen;
     color: powderblue;
     margin: 5px;
+    vertical-align: bottom;
 }
 
 
@@ -127,6 +128,7 @@ body{
     background-color: lightcoral;
     color: pink;
     margin: 5px;
+    veritcal-align: bottom;
 }
 
 .vote-up:hover{
