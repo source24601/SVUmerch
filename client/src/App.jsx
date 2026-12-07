@@ -55,7 +55,7 @@ function App () {
     return (
         <>
             <nav className="navbar">
-                <button onClick={handleBack}>
+                <button className="backbtn" onClick={handleBack}>
                     SVU Merch
                 </button>
 
