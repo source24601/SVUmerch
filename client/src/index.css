@@ -169,7 +169,7 @@ body{
     /*background-color: hotpink;*/
     border-radius: 8px;
     vertical-align: bottom;
-    font: inherit;
+    resize: none;
 }
 
 
