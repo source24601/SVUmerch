@@ -150,7 +150,10 @@ body{
     margin: 0 auto;
 }
 
-.login-form input,
+.login-form input::placeholder{
+    text-align: center;
+}
+
 .login-form button{
     padding: 10px;
 }
