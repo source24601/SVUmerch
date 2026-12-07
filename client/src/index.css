@@ -106,18 +106,20 @@ body{
 .user-name{
     padding: 10px;
     margin: 10px;
+    text-align: center;
 }
 
 .vote-up{
     background-color: lightgreen;
     color: powderblue;
-    padding: 5px;
+    margin: 5px;
 }
 
 
 .vote-down{
     background-color: lightcoral;
     color: pink;
+    margin: 5px;
 }
 
 .vote-up:hover{
