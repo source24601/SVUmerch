@@ -19,10 +19,18 @@ body{
 .navbar{
     background-color: darkseagreen;
     padding: 3%;
-    color: pink;
-    text-align: left;
+    color: darkgreen;
+    text-align: center;
     margin: 10px;
     /*border: 3px solid yellow;*/
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.navbar .btn-primary{
+    margin-left: auto;
 }
 
 .item-grid{
@@ -69,20 +77,25 @@ body{
 }
 
 .btn-primary{
-    background-color: lightgreen;
-    color: mediumslateblue;
+    background-color: whitesmoke;
+    color: darkgreen;
+    text-align: center;
+
 }
 
 .btn-primary:hover{
-    background-color: grey;
+    background-color: lightgrey;
+    color: darkgreen;
 }
 
 .backbtn{
     margin: 10px;
+    background-color: whitesmoke;
+    color: darkgreen;
 }
 
 .backbtn:hover{
-
+    background-color: lightgray;
 }
 
 .desc{
@@ -99,14 +112,19 @@ body{
     color: powderblue;
 }
 
+
 .vote-down{
     background-color: lightcoral;
     color: pink;
 }
 
+.vote-up:hover{
+    background-color: lightgray;
+}
+
 .review{
     background-color: mintcream;
-    color: pink;
+    color: mediumslateblue;
 }
 
 .form{
