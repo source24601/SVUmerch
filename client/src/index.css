@@ -77,6 +77,10 @@
 
 }
 
+.backbtn{
+    background-color: goldenrod;
+}
+
 .vote-up{
     background-color: lightblue;
     color: powderblue;
