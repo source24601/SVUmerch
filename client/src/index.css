@@ -171,10 +171,12 @@ body{
     padding: 10px;
 }
 
+.login-form input,
 .login-form button{
-    padding: 10px;
     box-sizing: border-box;
     width: 100%;
+    padding: 10px;
+    font: inherit;
     border: 1px solid darkseagreen;
     border-radius: 4px;
 }
