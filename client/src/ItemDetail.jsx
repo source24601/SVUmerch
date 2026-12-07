@@ -65,6 +65,17 @@ function ItemDetail({ itemId, user, onBack }) {
   if (error && !item) return <p className="error">{error}</p>;
   if (!item) return null;
 
+  // Swapping hold down for votes
+  const hold = document.querySelectorAll(".hold");
+
+  hold.forEach(item => {
+    item.addEventListener("click", async () => {
+      item.forEach((item) =>
+      item.classList.remove('active'))
+      item.classList.add("active");
+    })
+  })
+
   return (
       <main>
         <button className="backbtn" onClick={onBack}>Back</button>
@@ -93,8 +104,8 @@ function ItemDetail({ itemId, user, onBack }) {
 
         {user ? (
             <form onSubmit={handleSubmit}>
-              <button type="button" className="vote-up" onClick={() => setValue(1)}>👍</button>
-              <button type="button" className="vote-down" onClick={() => setValue(-1)}>👎</button>
+              <button type="button" className="vote-up hold" onClick={() => setValue(1)}>👍</button>
+              <button type="button" className="vote-down hold" onClick={() => setValue(-1)}>👎</button>
 
               <textarea
                   value={comment}
