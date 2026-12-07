@@ -61,7 +61,7 @@ function App () {
 
                 {user ? (
                     <>
-                        <span className="user name"> Hello, {user.username}</span>
+                        <span className="user-name"> Hello, {user.username}</span>
                         <button className="btn-primary" onClick={handleLogout}>Log Out</button>
                     </>
                 ) : (

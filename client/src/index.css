@@ -2,9 +2,9 @@
    TODO: SVU colors as CSS variables + shared classes (.page, .navbar, .card, .btn).
    P2 and P3: use these class names in your components. Do not add styles here yourself. */
 
-.body{
-    background-color: lightgray;
-    font-size: 25px;
+body{
+    background-color: mintcream;
+    font-size: 120%;
 }
 
 .page{
@@ -17,7 +17,7 @@
 }
 
 .navbar{
-    background-color: lightgray;
+    background-color: darkseagreen;
     padding: 3%;
     color: pink;
     text-align: left;
@@ -63,22 +63,22 @@
 }
 
 .btn{
-    background-color: goldenrod;
+    background-color: rebeccapurple;
     color: cadetblue;
     font-size: large;
 }
 
 .btn-primary{
-    background-color: gold;
+    background-color: lightgreen;
     color: mediumslateblue;
 }
 
 .btn-primary:hover{
-    background-color: gold;
+    background-color: grey;
 }
 
 .backbtn{
-    background-color: goldenrod;
+    margin: 10px;
 }
 
 .backbtn:hover{
@@ -89,20 +89,23 @@
 
 }
 
-
+.user-name{
+    padding: 10px;
+    margin: 10px;
+}
 
 .vote-up{
-    background-color: lightblue;
+    background-color: lightgreen;
     color: powderblue;
 }
 
 .vote-down{
-    background-color: lightgreen;
+    background-color: lightcoral;
     color: pink;
 }
 
 .review{
-    background-color: indianred;
+    background-color: mintcream;
     color: pink;
 }
 
