@@ -128,7 +128,7 @@ body{
     background-color: lightcoral;
     color: pink;
     margin: 5px;
-    veritcal-align: bottom;
+    vertical-align: bottom;
 }
 
 .vote-up:hover{
