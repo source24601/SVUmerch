@@ -30,7 +30,7 @@ body{
     position: relative;
 }
 
-.navbar .user{
+.navbar .user-name{
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -152,17 +152,7 @@ body{
     color: grey;
 }
 
-.hold{
-    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.5);
-    cursor: pointer;
-}
 
-.hold:active,
-.active{
-    top: 2px;
-    left: 1px;
-    box-shadow: none;
-}
 
 
 

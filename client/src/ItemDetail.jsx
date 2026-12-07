@@ -65,16 +65,6 @@ function ItemDetail({ itemId, user, onBack }) {
   if (error && !item) return <p className="error">{error}</p>;
   if (!item) return null;
 
-  // Swapping hold down for votes
-  const hold = document.querySelectorAll(".hold");
-
-  hold.forEach(item => {
-    item.addEventListener("click", async () => {
-      item.forEach((item) =>
-      item.classList.remove('active'))
-      item.classList.add("active");
-    })
-  })
 
   return (
       <main>
@@ -86,26 +76,10 @@ function ItemDetail({ itemId, user, onBack }) {
 
 
 
-
-        <section>
-          <h2>Reviews</h2>
-          {item.reviews.length ?(item.reviews.map((review) => (
-              <div className="review">
-                <span>{review.value === 1 ? "👍" : "👎"}</span>
-                <span>{review.username}</span>
-                {review.comment && <p>{review.comment}</p>}
-              </div>
-          ))
-          ):(
-              <p> No reviews yet</p>
-          )}
-
-        </section>
-
         {user ? (
             <form onSubmit={handleSubmit}>
-              <button type="button" className="vote-up hold" onClick={() => setValue(1)}>👍</button>
-              <button type="button" className="vote-down hold" onClick={() => setValue(-1)}>👎</button>
+              <button type="button" className="vote-up" onClick={() => setValue(1)}>👍</button>
+              <button type="button" className="vote-down" onClick={() => setValue(-1)}>👎</button>
 
               <textarea
                   className="review-box"
@@ -124,6 +98,23 @@ function ItemDetail({ itemId, user, onBack }) {
         ) : (
             <p>Log in to vote and leave a review</p>
         )}
+
+        <section>
+          <h2>Reviews</h2>
+          {item.reviews.length ?(item.reviews.map((review) => (
+              <div className="review">
+                <span>{review.value === 1 ? "👍" : "👎"}</span>
+                <span>{review.username}</span>
+                {review.comment && <p>{review.comment}</p>}
+              </div>
+          ))
+          ):(
+              <p> No reviews yet</p>
+          )}
+
+        </section>
+
+
       </main>
   );
 }
