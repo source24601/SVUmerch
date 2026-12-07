@@ -104,8 +104,7 @@ function ItemDetail({ itemId, user, onBack }) {
           {item.reviews.length ?(item.reviews.map((review) => (
               <div className="review">
                 <span>{review.value === 1 ? "👍" : "👎"}</span>
-                <span>{review.username}</span>
-                {review.comment && <p>{review.comment}</p>}
+                {review.comment ? <p>{review.username}:{review.comment}</p> :<p>{review.username}</p> }
               </div>
           ))
           ):(
