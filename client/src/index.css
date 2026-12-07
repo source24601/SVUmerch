@@ -141,7 +141,7 @@ body{
 
 .review{
     background-color: mintcream;
-    color: mediumslateblue;
+    color: darkslategray;
 }
 
 .form{
@@ -155,11 +155,18 @@ body{
 }
 
 .review{
-    /*padding: 10px;*/
-    
+    padding: 10px;
+    border: 2px solid darkslategray;
+    border-radius: 8px;
+    margin: 5px;
 }
 
-
+.review-box{
+    padding: 10px;
+    border: 2px solid darkslategray;
+    /*background-color: hotpink;*/
+    border-radius: 8px;
+}
 
 
 /*testing centering the form -M */
