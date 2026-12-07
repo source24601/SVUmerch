@@ -166,11 +166,6 @@ body{
     margin: 0 auto;
 }
 
-.login-form input::placeholder{
-    text-align: center;
-    padding: 10px;
-}
-
 .login-form input,
 .login-form button{
     box-sizing: border-box;
@@ -179,6 +174,10 @@ body{
     font: inherit;
     border: 1px solid darkseagreen;
     border-radius: 4px;
+}
+
+.login-form input{
+    text-align: center;
 }
 
 .login-form button{
