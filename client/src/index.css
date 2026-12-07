@@ -8,11 +8,12 @@
 }
 
 .page{
-    background-color: ivory;
-    padding: 10px;
+    background-color: hotpink;
+    padding: 3%;
     color: pink;
     text-align: center;
     max-width: fit-content;
+    margin: 10px;
 }
 
 .navbar{
@@ -26,7 +27,7 @@
 
 .item-grid{
     /*background-color: lavender; - this is just so I can see what is where */
-    color: pink;
+    color: blueviolet;
     padding: 10px;
     display: inline;
     object-fit: cover;
@@ -63,13 +64,13 @@
 
 .btn{
     background-color: goldenrod;
-    color: pink;
+    color: cadetblue;
     font-size: large;
 }
 
 .btn-primary{
     background-color: gold;
-    color: pink;
+    color: mediumslateblue;
 }
 
 .btn-primary:hover{
@@ -78,7 +79,7 @@
 
 .vote-up{
     background-color: lightblue;
-    color: pink;
+    color: powderblue;
 }
 
 .vote-down{
@@ -92,12 +93,12 @@
 }
 
 .form{
-    background-color: gainsboro;
+    background-color: hotpink;
     color: pink;
 }
 
 .error{
-background-color: lightyellow;
+    background-color: mediumvioletred;
     color: red;
 }
 
